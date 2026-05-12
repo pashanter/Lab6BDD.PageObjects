@@ -46,32 +46,9 @@ public class TransferMoneyTest {
         var expectedBalanceSecondCard = secondBalance + amount;
         var transferPage = dashboardPage.selectCard(secondCard);
         dashboardPage = transferPage.toDoTransfer(String.valueOf(amount), firstCard);
-//        var actualBalanceFirstCard = dashboardPage.getCardBalance(firstCard);
-//        var actualBalanceSecondCard = dashboardPage.getCardBalance(secondCard);
-
         dashboardPage.checkBalance(firstCard, expectedBalanceFirstCard);
         dashboardPage.checkBalance(secondCard, expectedBalanceSecondCard);
-
-//        assertEquals(expectedBalanceFirstCard, actualBalanceFirstCard);
-//        assertEquals(expectedBalanceSecondCard, actualBalanceSecondCard);
-
-    }
-
-
-
-//    @Test
-//    void testTransferMoneySecondToFirstCard()
-//    {
-//        var amount = generateValidAmount(secondBalance);
-//        var expectedBalanceSecondCard = secondBalance -  amount;
-//        var expectedBalanceFirstCard = firstBalance + amount;
-//        var transferPage = dashboardPage.selectCard(firstCard);
-//        dashboardPage = transferPage.toDoTransfer(String.valueOf(amount), secondCard);
-//        var actualBalanceSecondCard = dashboardPage.getCardBalance(secondCard);
-//        var actualBalanceFirstCard = dashboardPage.getCardBalance(firstCard);
-//        assertEquals(expectedBalanceFirstCard, actualBalanceFirstCard);
-//        assertEquals(expectedBalanceSecondCard, actualBalanceSecondCard);
-//    }
+}
 
 
     @Test
@@ -80,16 +57,9 @@ public class TransferMoneyTest {
         var amount = generateInvalidAmount(secondBalance);
         var transferPage = dashboardPage.selectCard(firstCard);
         dashboardPage = transferPage.toDoTransfer(String.valueOf(amount), secondCard);
-
-        transferPage.ErrorMessage("Ошибка");
+        transferPage.errorMessage("Ошибка");
         dashboardPage.reloadDashboardPage();
         dashboardPage.checkBalance(firstCard, firstBalance);
         dashboardPage.checkBalance(secondCard, secondBalance);
-
-
-
-
-//        assertEquals(firstBalance, actualBalanceFirstCard);
-//        assertEquals(secondBalance, actualBalanceSecondCard);
     }
 }

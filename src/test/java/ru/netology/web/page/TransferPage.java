@@ -25,7 +25,7 @@ public class TransferPage {
         checkTransferPage.shouldBe(visible);
     }
 
-    public void BeginTransfer(String amoutToTransfer, DataHelper.cardInfo cardInfo) {
+    public void beginTransfer(String amoutToTransfer, DataHelper.cardInfo cardInfo) {
         sumAmount.setValue(amoutToTransfer);
         fromCard.setValue(cardInfo.getNumber());
         transferButton.click();
@@ -33,15 +33,15 @@ public class TransferPage {
 
 
     public DashboardPage toDoTransfer(String amoutToTransfer, DataHelper.cardInfo cardInfo) {
-        BeginTransfer(amoutToTransfer, cardInfo);
+        beginTransfer(amoutToTransfer, cardInfo);
         return new DashboardPage();
     }
 
-    public void ErrorMessage(String teextError) {
+    public void errorMessage(String teextError) {
         errorinMessage
                 .should(Condition.text(teextError))
                 .should(Condition.visible, Duration.ofSeconds(15));
-//                .should(Condition.text(teextError));
+
 
     }
 
